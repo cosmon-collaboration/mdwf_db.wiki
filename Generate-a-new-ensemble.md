@@ -25,7 +25,21 @@ mdwf_db update -e . -p "hmc_paths.bind_script_gpu=/global/cfs/cdirs/m2986/cosmon
 
 ##### Start using a configuration from an ensemble with the same lattice volume and similar parameter space
 1. Copy lat and rng from nearby ensemble
-2. Start with 
+2. Start with a few runs from a reseed run and get timing
+3. Create chained jobs until cfg_max
+
+###### Copy lat and rng from nearby ensemble
+```
+cp /global/cfs/cdirs/m2986/cosmon/mdwf/ENSEMBLES/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.006/L40/T80/cnfg/ckpoint_EODWF_lat.1000 cnfg/
+cp /global/cfs/cdirs/m2986/cosmon/mdwf/ENSEMBLES/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.006/L40/T80/cnfg/RNG/ckpoint_EODWF_rng.1000  cnfg/
+mv cnfg/ckpoint_EODWF_lat.1000 cnfg/ckpoint_EODWF_lat.0
+mv cnfg/ckpoint_EODWF_rng.1000 cnfg/ckpoint_EODWF_rng.0
+```
+and create a README.txt to note the starting point.  `emacs cnfg/README.txt`
+```
+started from ens=b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.006/L40/T80 with cfg=1000 which had <q>~=0
+set this starting config to cfg=0, and then start new chain from here
+```
 
 
 
