@@ -14,8 +14,18 @@ mdwf_db add-ensemble -s TUNING -d TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.00
 ```
 cd TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
 ```
-First, it can be useful to set the path to the executable and binding script (`-e .` works if you are in the directory of your new ensemble)
+First, it can be useful to set the path to the executable and binding script (`-e .` works if you are in the directory of your new ensemble).  The executable is almost unique to a given ensemble.  Even changing the volume can lead to optimizations where we change the hasenbusch masses or N_hasenbusch.  The binding scripts are less unique.  We should clarify with Jamie what subtle differences may arise.
 ```
 mdwf_db update -e . -p "hmc_paths.exec_path=/global/cfs/cdirs/m2986/cosmon/mdwf/software/install_gpu/Grid_b4.333_b1.16Ls4_mc0.2714_ms0.023_ml0.0066_L40_T80/bin/Nf2p1p1"
 mdwf_db update -e . -p "hmc_paths.bind_script_gpu=/global/cfs/cdirs/m2986/cosmon/mdwf/L48/bind.sh"
 ```
+
+##### Start from scratch
+
+
+##### Start using a configuration from an ensemble with the same lattice volume and similar parameter space
+1. Copy lat and rng from nearby ensemble
+2. Start with 
+
+
+
