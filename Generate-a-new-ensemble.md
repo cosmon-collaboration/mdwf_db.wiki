@@ -1,0 +1,21 @@
+Here is a step-by-step guide to using `mdwf_db` to create a new ensemble in the database, and then begin the HMC.  Directory paths are specific to our Perlmutter project.  We will use
+- a05m275: b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
+
+as an example.
+
+#### Create new DB entry
+
+```
+cd /global/cfs/cdirs/m2986/cosmon/mdwf
+mdwf_db add-ensemble -s TUNING -d TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
+```
+
+#### start a new HMC
+```
+cd TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
+```
+First, it can be useful to set the path to the executable and binding script (`-e .` works if you are in the directory of your new ensemble)
+```
+mdwf_db update -e . -p "hmc_paths.exec_path=/global/cfs/cdirs/m2986/cosmon/mdwf/software/install_gpu/Grid_b4.333_b1.16Ls4_mc0.2714_ms0.023_ml0.0066_L40_T80/bin/Nf2p1p1"
+mdwf_db update -e . -p "hmc_paths.bind_script_gpu=/global/cfs/cdirs/m2986/cosmon/mdwf/L48/bind.sh"
+```
