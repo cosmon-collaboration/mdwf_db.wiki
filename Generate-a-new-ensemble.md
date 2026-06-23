@@ -85,9 +85,7 @@ Once you are comfortable things are running smooth, and you have a good idea wha
 
 ### Reseed
 
-I check the topological charge `<q>` of the configs and try and get one with `<q>~=0` if possible.
-
-
+Whenever possible, we can begin with a seed configuration from another chain, which saves some thermalization time.  I find an ensemble with the same lattice volume and similar action parameters as a seed config.  I check the topological charge `<q>` of the configs and try and get one with `<q>~=0` if possible.  We then proceed in the steps
 1. Copy lat and rng from nearby ensemble
 2. Start with a few runs from a reseed run and get timing
 3. Create chained jobs until cfg_max
@@ -108,14 +106,48 @@ Now, let us set up a run for 3 configs starting with a reseed.  We don't know ho
 ```
 mdwf_db hmc-script gpu -e .  -i "config_start=0 n_trajec=15 mode=reseed" -j "time_limit=12:00:00 cfg_max=15" --update
 ```
+The `--update` at the end of the command will update the `default_params` set above.
+
+###### Start with a few runs to get timing
 Now we can create the input file and batch script.  In order to view the parameters we have specified, we can first do a dry run
 ```
 mdwf_db hmc-script gpu -e . --dry-run
 ```
-and when we are happy, we can do
+If the parameters need adjusting, follow the above example or instructions from `mdwf_db` to update, and when we are happy, we can do
 ```
 mdwf_db hmc-script gpu -e . 
 ```
-which should report making an input xml file as well as a slurm batch script.
+which should report making an input xml file as well as a slurm batch script.  Inspect the input xml file
+```
+less cnfg/HMCparameters.xml
+```
+and make sure they match what you specified.  Then inspect the slurm script
+```
+less cnfg/slurm/hmc_gpu_<CFG_START>_<CFG_END>.sh
+```
+and make sure all the SBATCH and srun and mpi parameters are what you want.  When happy, submit
+```
+sbatch cnfg/slurm/hmc_gpu_<CFG_START>_<CFG_END>.sh
+```
+You can optionally give it priority with `sbatch -q premium` if you want the first job to start sooner.
+
+
+## For both TEPID and RESEED
+Once you have a starting point after either method, and have runs near the thermalization point (so you know the time per saved config), set up the chained runs.  For these runs, you can start with a smaller number, and when comfortable, pick a number of trajectories to do that will take ~24 hours.  Then you can update the default parameters to generate the new self-submitting script that will go until cfg_max.  In my example, that is q
+```
+mdwf_db hmc-script gpu -e . -i "n_trajec=80" -j "time_limit=25:00:00 cfg_max=500" --update
+```
+MAKE SURE THAT `config_start` in the `cnfg/HMCparameters.xml` file matches the final config saved to disk.  
+
+
 
 # Create Input and Submit
+After you have updated all the parameters, you can inspect them via
+```
+mdwf_db hmc-script gpu -e . --dry-run
+```
+and then
+```
+mdwf_db hmc-script gpu -e .
+```
+which should create your input `cnfg/HMCparameters.xml` file and the slurm script.  Go ahead and submit.  It will keep self-submitting until it reaches `-j "cfg_max=$CFG_MAX"` - whatever you set that to.
