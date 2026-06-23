@@ -11,11 +11,32 @@ as an example.
 - [Create input/batch and submit](#create-input-and-submit)
 
 #### Create new DB entry
-
+Go to the MDWF Root Directory on Perlmutter
 ```
 cd /global/cfs/cdirs/m2986/cosmon/mdwf
+```
+Make sure the ensemble does not already exist.
+```
+mdwf_db status
+```
+IF `mdwf_db status` does not work for you - contact Andre.
+Assuming it does, make sure the parameters of the action are not already listed.  The output of the above command will look something like
+```
+EID  NICK        beta   b     Ls  mc      ms      ml      L   T    N_CFG  C_therm  LAST_OP       LAST_USER  STATUS
+---  ----------  -----  ----  --  ------  ------  ------  --  ---  -----  -------  ------------  ---------  ----------
+19   a12m135     4.008  1.75  10  0.8555  0.0725  0.002   48  96   101    300      WIT_MRES      walkloud   PRODUCTION
+...
+13   a10m340     4.068  1.5   8   0.6608  0.056   0.013   20  40   149    100      WIT_MRES      walkloud   PRODUCTION
+3    None        4.068  1.5   8   0.6608  0.056   0.016   20  40   21     ?        WIT_MESON2PT  walkloud   TUNING
+```
+where there might be a nickname (NICK) supplied or not for an ensemble.  The ensemble may be in PRODUCTION or TUNING stage.  TUNING implies something about the action parameters of HMC integration parameters are not yet fixed.  To be overly cautious, you can also look inside the `TUNING` and `ENSEMBLE` folders for the specific action you are thinking to make and verify the directory does not already exist.
+
+When you are certain your parameters are new, we first create a new entry in the DB
+```
 mdwf_db add-ensemble -s TUNING -d TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
 ```
+And now, we are ready to set parameters for the HMC run.
+
 
 #### Compile Grid
 Ask Andre or Jamie
