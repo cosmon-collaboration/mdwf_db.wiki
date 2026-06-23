@@ -43,17 +43,20 @@ Ask Andre or Jamie
 
 
 # Set HMC Params
+To simplify using `mdwf_db` and store parameters in the DB we need to run jobs, we'll set these parameters.  I like to do so from the directory I am in, such that I can run `mdwf_db <COMMAND> -e .` versus using `mdwf_db <COMMAND> -e EID`, so my first step is to go to the ensemble directory.
 ```
 cd TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
 ```
-First, it can be useful to set the path to the executable and binding script (`-e .` works if you are in the directory of your new ensemble).  The executable is almost unique to a given ensemble.  Even changing the volume can lead to optimizations where we change the hasenbusch masses or N_hasenbusch.  The binding scripts are less unique.  We should clarify with Jamie what subtle differences may arise.
+The first thing to do is set the exectuable and binding script for our specific ensemble.  The executable is nearly unique for each ensemble as action parameters are set a compile time.  The binding scripts are less unique.  Once you know the location of the executable and binding script, set them as
 ```
 mdwf_db update -e . -p "hmc_paths.exec_path=/global/cfs/cdirs/m2986/cosmon/mdwf/software/install_gpu/Grid_b4.333_b1.16Ls4_mc0.2714_ms0.023_ml0.0066_L40_T80/bin/Nf2p1p1"
 mdwf_db update -e . -p "hmc_paths.bind_script_gpu=/global/cfs/cdirs/m2986/cosmon/mdwf/L48/bind.sh"
 ```
-We can also specify many of the parameters needed to run the hmc that are used by the DB to make the input files and slurm scripts.  Some of the parameters will depend upon whether we are doing a new run (`mode=tepid`) or using a config from another ensemble to see it (`mode=reseed`) or continuing a run (`mode=continue`).
-
-Lets start with parameters that are common on all cases.
+Next, we set parameters that are common to all cases of generation (tepid, reseed, continue).  To see a list of all the `input` and `job` parameters you can set, run
+```
+mdwf_db hmc-script gpu --params
+```
+Now, lets set some information:
 - set information about the HMC
 ```
 mdwf_db default_params set -e . --command hmc-script --variant gpu --input "trajL=4.0 lvl_sizes=11,1,1"
@@ -62,14 +65,29 @@ mdwf_db default_params set -e . --command hmc-script --variant gpu --input "traj
 ```
  mdwf_db default_params set -e . --command hmc-script --variant gpu --job "mail_user=walkloud@lbl.gov nodes=8 ranks=32 mpi=2.2.2.4"
 ```
-
-
-
+Now, if we start from scratch, we'll do a TEPID start, otherwise, we'll copy a configuration from another ensemble with the same lattice volume and similar action parameters.  
 
 ### Tepid
+A `mode=tepid` start is one that has small fluctuations away from a UNIT gauge field.  The small fluctuations help the solvers behave better than the strictly COLD start.  For a tepid start, we'll need to tell Grid not to do accept/reject steps until some starting trajectory, which can be roughly the length of 3 saves.  So, if the increment of the ensemble is 4, we'd start at 12, or if 5, then 15.  For the ensemble used in this example, we have a length of 5 between saved configs.
+```
+mdwf_db default_params set -e . --command hmc-script --variant gpu -i "mode=tepid n_trajec=15 NoMetropolisUntil=15" -j "time_limit=4:00:00"
+```
+I will then run this as described in [Create input/batch and submit](#create-input-and-submit), to make sure everything is working, and then I will update these default params and run again.
+```
+mdwf_db default_params set -e . --command hmc-script --variant gpu -i "mode=continue n_trajec=20 config_start=15 " -j "time_limit=6:00:00 cfg_max=35"
+```
+where I make the time_limit a little longer than needed for 4 accept/reject steps.  Important things to note
+- I updated the `-i "mode=continue"` to continue the job, rather than start again
+- I added `-i "config_start=15"` as that is the last saved config.  NOTE: soon, this will get auto-detected
+- I added `-j "cfg_max=35"` which will stop self-resubmissions after the largest saved config is `>= cfg_max`
+
 
 
 ### Reseed
+
+I check the topological charge `<q>` of the configs and try and get one with `<q>~=0` if possible.
+
+
 1. Copy lat and rng from nearby ensemble
 2. Start with a few runs from a reseed run and get timing
 3. Create chained jobs until cfg_max
