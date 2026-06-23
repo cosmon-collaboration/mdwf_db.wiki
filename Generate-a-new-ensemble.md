@@ -3,6 +3,13 @@ Here is a step-by-step guide to using `mdwf_db` to create a new ensemble in the 
 
 as an example.
 
+- [Create a New DB Entry](#create-new-db-entry)
+- [Compile Grid](#compile-grid)
+- [Set up parameters for HMC](#set-hmc-params)
+  * [Tepid start](#tepid)
+  * [ReSeed start](#reseed)
+- [Create input/batch and submit](#create-input-and-submit)
+
 #### Create new DB entry
 
 ```
@@ -10,7 +17,11 @@ cd /global/cfs/cdirs/m2986/cosmon/mdwf
 mdwf_db add-ensemble -s TUNING -d TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
 ```
 
-#### start a new HMC
+#### Compile Grid
+Ask Andre or Jamie
+
+
+#### Set HMC Params
 ```
 cd TUNING/b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.0066/L40/T80
 ```
@@ -34,10 +45,10 @@ mdwf_db default_params set -e . --command hmc-script --variant gpu --input "traj
 
 
 
-##### Start from scratch
+##### Tepid
 
 
-##### Start using a configuration from an ensemble with the same lattice volume and similar parameter space
+##### Reseed
 1. Copy lat and rng from nearby ensemble
 2. Start with a few runs from a reseed run and get timing
 3. Create chained jobs until cfg_max
@@ -67,3 +78,5 @@ and when we are happy, we can do
 mdwf_db hmc-script gpu -e . 
 ```
 which should report making an input xml file as well as a slurm batch script.
+
+#### Create Input and Submit
