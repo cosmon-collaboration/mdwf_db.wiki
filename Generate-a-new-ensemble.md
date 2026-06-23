@@ -28,7 +28,7 @@ mdwf_db default_params set -e . --command hmc-script --variant gpu --input "traj
 ```
 - set information about the batch job
 ```
- mdwf_db default_params set -e . --command hmc-script --variant gpu --job "nodes=8 ranks=32 mpi=2.2.2.4"
+ mdwf_db default_params set -e . --command hmc-script --variant gpu --job "mail_user=walkloud@lbl.gov nodes=8 ranks=32 mpi=2.2.2.4"
 ```
 
 
@@ -54,6 +54,9 @@ and create a README.txt to note the starting point.  `emacs cnfg/README.txt`
 started from ens=b4.333/b1.16Ls4/mc0.2714/ms0.023/ml0.006/L40/T80 with cfg=1000 which had <q>~=0
 set this starting config to cfg=0, and then start new chain from here
 ```
-
+Now, let us do a run for 3 configs starting with a reseed.  We don't know how long it will take, so let us pick a long time.
+```
+mdwf_db hmc-script gpu -e .  -i "config_start=0 n_trajec=15 mode=reseed" -j "time_limit=12:00:00 cfg_max=15" --update
+```
 
 
