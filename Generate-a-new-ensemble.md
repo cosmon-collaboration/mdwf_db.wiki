@@ -58,5 +58,12 @@ Now, let us set up a run for 3 configs starting with a reseed.  We don't know ho
 ```
 mdwf_db hmc-script gpu -e .  -i "config_start=0 n_trajec=15 mode=reseed" -j "time_limit=12:00:00 cfg_max=15" --update
 ```
-
-
+Now we can create the input file and batch script.  In order to view the parameters we have specified, we can first do a dry run
+```
+mdwf_db hmc-script gpu -e . --dry-run
+```
+and when we are happy, we can do
+```
+mdwf_db hmc-script gpu -e . 
+```
+which should report making an input xml file as well as a slurm batch script.
