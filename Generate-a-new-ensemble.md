@@ -19,8 +19,17 @@ First, it can be useful to set the path to the executable and binding script (`-
 mdwf_db update -e . -p "hmc_paths.exec_path=/global/cfs/cdirs/m2986/cosmon/mdwf/software/install_gpu/Grid_b4.333_b1.16Ls4_mc0.2714_ms0.023_ml0.0066_L40_T80/bin/Nf2p1p1"
 mdwf_db update -e . -p "hmc_paths.bind_script_gpu=/global/cfs/cdirs/m2986/cosmon/mdwf/L48/bind.sh"
 ```
-We can also specify many of the parameters needed to run the hmc that are used by the DB to make the input files and slurm scripts.
+We can also specify many of the parameters needed to run the hmc that are used by the DB to make the input files and slurm scripts.  Some of the parameters will depend upon whether we are doing a new run (`mode=tepid`) or using a config from another ensemble to see it (`mode=reseed`) or continuing a run (`mode=continue`).
 
+Lets start with parameters that are common on all cases.
+- set information about the HMC
+```
+mdwf_db default_params set -e . --command hmc-script --variant gpu --input "trajL=4.0 lvl_sizes=11,1,1"
+```
+- set information about the batch job
+```
+ mdwf_db default_params set -e . --command hmc-script --variant gpu --job "nodes=8 ranks=32 mpi=2.2.2.4"
+```
 
 
 
