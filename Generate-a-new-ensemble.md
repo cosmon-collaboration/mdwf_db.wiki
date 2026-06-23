@@ -81,7 +81,7 @@ where I make the time_limit a little longer than needed for 4 accept/reject step
 - I added `-i "config_start=15"` as that is the last saved config.  NOTE: soon, this will get auto-detected
 - I added `-j "cfg_max=35"` which will stop self-resubmissions after the largest saved config is `>= cfg_max`
 
-
+Once you are comfortable things are running smooth, and you have a good idea what trajectory you want to generate up to, you can update again `cfg_max` and the HMC script will keep self-submitting itself until it reaches this point.
 
 ### Reseed
 
