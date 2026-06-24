@@ -74,11 +74,11 @@ mdwf_db default_params set -e . --command hmc-script --variant gpu -i "mode=tepi
 ```
 I will then run this as described in [Create input/batch and submit](#create-input-and-submit), to make sure everything is working, and then I will update these default params and run again.
 ```
-mdwf_db default_params set -e . --command hmc-script --variant gpu -i "mode=continue n_trajec=20 config_start=15 " -j "time_limit=6:00:00 cfg_max=35"
+mdwf_db default_params set -e . --command hmc-script --variant gpu -i "mode=continue n_trajec=20" -j "time_limit=6:00:00 cfg_max=35"
 ```
 where I make the time_limit a little longer than needed for 4 accept/reject steps.  Important things to note
+- The scripts auto-detect and populate `config_start`
 - I updated the `-i "mode=continue"` to continue the job, rather than start again
-- I added `-i "config_start=15"` as that is the last saved config.  NOTE: soon, this will get auto-detected
 - I added `-j "cfg_max=35"` which will stop self-resubmissions after the largest saved config is `>= cfg_max`
 
 Once you are comfortable things are running smooth, and you have a good idea what trajectory you want to generate up to, you can update again `cfg_max` and the HMC script will keep self-submitting itself until it reaches this point.
