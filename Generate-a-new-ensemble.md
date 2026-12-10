@@ -22,9 +22,10 @@ envs_dirs:
 ```
 #~/.bashrc
 umask u=rwx,g=rwx,o=
-module load conda/Miniforge3-25.11.0-1
+module load conda
 conda activate cosmon_mdwf
 ```
+which will load `conda/Miniforge3-26.9.4-1` or whichever is latest they have.
 
 Given this env, you should be able to from anywhere on Perlmutter, type
 ```
