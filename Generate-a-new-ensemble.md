@@ -3,12 +3,38 @@ Here is a step-by-step guide to using `mdwf_db` to create a new ensemble in the 
 
 as an example.
 
+- [Conda ENV on Perlmutter](#conda-env)
 - [Create a New DB Entry](#create-new-db-entry)
 - [Compile Grid](#compile-grid)
 - [Set up parameters for HMC](#set-hmc-params)
   * [Tepid start](#tepid)
   * [ReSeed start](#reseed)
 - [Create input/batch and submit](#create-input-and-submit)
+
+# Conda Env
+You also need to start your python environment.  For that, we add the following to our `~/.bashrc` and `~/.condarc` files
+```
+#~/.condarc
+envs_dirs:
+  - /global/cfs/cdirs/m2986/cosmon/mdwf/scripts
+```
+
+```
+#~/.bashrc
+umask u=rwx,g=rwx,o=
+module load conda/Miniforge3-25.11.0-1
+conda activate cosmon_mdwf
+```
+
+Given this env, you should be able to from anywhere on Perlmutter, type
+```
+mdwf_db -h
+```
+and see the DB utils.  To get an overall status of all ensembles, run
+```
+mdwf_db status
+```
+
 
 # Create new DB entry
 Go to the MDWF Root Directory on Perlmutter
