@@ -27,7 +27,7 @@ the last run verifies the DB has recorded the measurements.  We are now ready to
 mdwf_db query gauge_obs -e 36 -o gauge_obs.h5
 ```
 this can be done anywhere, for example if you want to collect gauge_obs from many ensembles in a single file.
-You can now use `plot_gauge_obs.py` from [mdwf_data_collection git repo](https://github.com/cosmon-collaboration/mdwf_data_collection) to help determine C_therm.
+You can now use `plot_gauge_obs.py` from [mdwf_data_collection git repo](https://github.com/cosmon-collaboration/mdwf_data_collection) to help determine C_therm.  This will help us determine if we need more configs in a given ensemble.  Before making that decision, if we're still tuning the parameters, we should compute the mesons to check we have the masses we want.
 
 
 
