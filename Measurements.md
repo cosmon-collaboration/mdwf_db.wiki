@@ -39,3 +39,11 @@ You can now use `plot_gauge_obs.py` from [mdwf_data_collection git repo](https:/
 
 
 # Omega_sss
+The Omega baryon(s) are computed with Coulomb Gauge fixed wall sources following Jamie's paper [2404.02769](https://arxiv.org/abs/2404.02769), which found very precise $m_\Omega$ values this way.  In order to do the runs, we need
+- coulomb gauge fixed configs
+- chose the smearing iterations (depends on $\beta$ and minimally anything else)
+- determine how many AMA solves to do (NT/2, NT/4?).
+
+
+
+
