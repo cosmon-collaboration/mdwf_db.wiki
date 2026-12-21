@@ -54,5 +54,14 @@ $\beta$ | strange $(r/a)^2$ | charm $(r/a)^2$|
 4.238   | TBD               | TBD            |
 4.333   | TBD               | TBD            |
 
-
+### Coulomb gauge fixing
+I will use `e=a12m375` as an example.
+```
+cd /global/cfs/cdirs/m2986/cosmon/mdwf/ENSEMBLES/b4.008/b1.75Ls10/mc0.8555/ms0.0725/ml0.0195/L16/T48
+mdwf_db coulomb-script -e . -j "time_limit=2:00:00 nodes=1 mail_user=walkloud@lbl.gov job_name=coul_a12m375 config_start=148 config_end=620 nsim=8" --update
+```
+inspect the input file and batch script.  When you are happy, submit the batch script
+```
+sbatch cnfg_coul/slurm/coulomb_148_620.sh
+```
 
