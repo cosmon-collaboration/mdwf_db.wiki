@@ -44,6 +44,15 @@ The Omega baryon(s) are computed with Coulomb Gauge fixed wall sources following
 - chose the smearing iterations (depends on $\beta$ and minimally anything else)
 - determine how many AMA solves to do (NT/2, NT/4?).
 
+From Jamie, we have
+
+$\beta$ | strange $(r/a)^2$ | charm $(r/a)^2$|
+--------|-------------------|----------------|
+4.008   | 25                | TBD            |
+4.068   | 40                | TBD            |
+4.160   | TBD               | TBD            |
+4.238   | TBD               | TBD            |
+4.333   | TBD               | TBD            |
 
 
 
