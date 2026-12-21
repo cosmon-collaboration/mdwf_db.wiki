@@ -16,6 +16,18 @@ mdwf_db wflow-script -e . -i "ALPHA1=0.01" -j "time_limit=2:00:00 nodes=1 mail_u
 ```
 This will make an input file `t0/glu_smear.in` and batch script `t0/slurm/wflow_0_1070.sh`.  Inspect them.  When you are satisfied they are correct, submit the batch script `sbatch t0/slurm/wflow_0_1070.sh`.  On this ensemble, with a volume of $32^3\times64$, we should be able to run 4 flow measurements in parallel with GLU.
 
+After the job completes successfully, you can collect the data.  If need be, re-create the scripts as above, choosing the first config that didn't finish as the config_start, or fixing other issues.  To collect the data
+```
+mdwf_db scan -e .
+mdwf_db ingest gauge_obs -e .
+mdwf_db status --measurements -e .
+```
+the last run verifies the DB has recorded the measurements.  We are now ready to collect the data in an HDF5 file
+```
+mdwf_db query gauge_obs -e 36 -o gauge_obs.h5
+```
+this can be done anywhere, for example if you want to collect gauge_obs from many ensembles in a single file.
+
 
 
 
