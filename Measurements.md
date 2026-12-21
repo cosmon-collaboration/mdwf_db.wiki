@@ -9,6 +9,14 @@ See instructions below for each measurement type.  Personally, my [Andre] prefer
 - [Omega_sss](#omega_sss)
 
 # Gauge Observables
+I will use `e=36` as an example.
+```
+cd /global/cfs/cdirs/m2986/cosmon/mdwf/TUNING/b4.238/b1.2Ls4/mc0.3599/ms0.0305/ml0.0088/L32/T64
+mdwf_db wflow-script -e . -i "ALPHA1=0.01" -j "time_limit=2:00:00 nodes=1 mail_user=walkloud@lbl.gov job_name=t0_a06m375 config_start=0 config_end=1070 config_inc=5 nsim=4" --update
+```
+This will make an input file `t0/glu_smear.in` and batch script `t0/slurm/wflow_0_1070.sh`.  Inspect them.  When you are satisfied they are correct, submit the batch script `sbatch t0/slurm/wflow_0_1070.sh`.  On this ensemble, with a volume of $32^3\times64$, we should be able to run 4 flow measurements in parallel with GLU.
+
+
 
 
 # Mres
