@@ -66,5 +66,5 @@ sbatch cnfg_coul/slurm/coulomb_148_620.sh
 ```
 When the `cnfg_coul` configs are generated, you can make the omega baryon measurements.  MAKE SURE YOU USE THE CORRECT `QuarkSmear` parameter from above.
 ```
-mdwf_db omega-script -e . -i "Configurations.first=148 Configurations.last=620 Propagator_0.QuarkSmear=25 Propagator_1.QuarkSmear=25 AMA.NEXACT=2 AMA.NT=24" -j "mail_user=walkloud@lbl.gov job_name=omega_a12m375 account=ntnp" --update
+mdwf_db omega-script -e . -i "Configurations.first=148 Configurations.last=620 Propagator_0.QuarkSmear=25,1,0 Propagator_1.QuarkSmear=25,1,0 AMA.NEXACT=2 AMA.NT=24" -j "mail_user=walkloud@lbl.gov job_name=omega_a12m375 account=ntnp" --update
 ```
