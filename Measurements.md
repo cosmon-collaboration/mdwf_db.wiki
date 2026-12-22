@@ -55,7 +55,7 @@ $\beta$ | strange $(r/a)^2$ | charm $(r/a)^2$|
 4.333   | TBD               | TBD            |
 
 ### Coulomb gauge fixing
-I will use `e=a12m375` as an example.
+I will use `e=a12m375` as an example.  When deciding what `config_start` and `config_end` to chose, look at `meson2pt/DATA` to see what configs have been run and for now, stick with that range.
 ```
 cd /global/cfs/cdirs/m2986/cosmon/mdwf/ENSEMBLES/b4.008/b1.75Ls10/mc0.8555/ms0.0725/ml0.0195/L16/T48
 mdwf_db coulomb-script -e . -j "time_limit=2:00:00 nodes=1 mail_user=walkloud@lbl.gov job_name=coul_a12m375 config_start=148 config_end=620 nsim=8" --update
@@ -64,4 +64,7 @@ inspect the input file and batch script.  When you are happy, submit the batch s
 ```
 sbatch cnfg_coul/slurm/coulomb_148_620.sh
 ```
-
+When the `cnfg_coul` configs are generated, you can make the omega baryon measurements.  MAKE SURE YOU USE THE CORRECT `QuarkSmear` parameter from above.
+```
+mdwf_db omega-script -e . -i "Configurations.first=148 Configurations.last=620 Propagator_0.QuarkSmear=25 Propagator_1.QuarkSmear=25 AMA.NEXACT=2 AMA.NT=24" -j "mail_user=walkloud@lbl.gov job_name=omega_a12m375 account=ntnp" --update
+```
