@@ -75,3 +75,7 @@ mdwf_db scan -e .
 mdwf_db ingest omega -e .
 mdwf_db status --measurements -e .
 ```
+When you are ready to collect and fit
+```
+mdwf_db query omega -e a12m375 -o <YOUR_OMEGA_FILE>.h5
+```
