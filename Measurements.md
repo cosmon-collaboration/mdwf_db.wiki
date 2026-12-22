@@ -68,3 +68,10 @@ When the `cnfg_coul` configs are generated, you can make the omega baryon measur
 ```
 mdwf_db omega-script -e . -i "Configurations.first=148 Configurations.last=620 Propagator_0.QuarkSmear=25,1,0 Propagator_1.QuarkSmear=25,1,0 AMA.NEXACT=2 AMA.NT=24" -j "mail_user=walkloud@lbl.gov job_name=omega_a12m375 account=ntnp" --update
 ```
+When you are satisfied the input file and batch script are correct, submit the batch script.
+When the job completes, ingest the data
+```
+mdwf_db scan -e .
+mdwf_db ingest omega -e .
+mdwf_db status --measurements -e .
+```
